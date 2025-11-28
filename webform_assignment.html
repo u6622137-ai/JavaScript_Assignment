@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Add New Item</title>
+  </head>
+
+  <body>
+    <h2>Add New Item</h2>
+
+    <form
+      action="https://athiphat-mybackend-01.southeastasia.cloudapp.azure.com/api/product"
+      method="POST"
+      enctype="multipart/form-data"
+    >
+      <!-- General Info -->
+      <fieldset>
+        <legend>General Info</legend>
+
+        <!-- Item Name -->
+        <p>
+          <label for="itemName">Item Name</label><br />
+          <input
+            type="text"
+            id="itemName"
+            name="itemName"
+            size="50"
+            maxlength="500"
+            required
+          />
+        </p>
+
+        <!-- Item Description -->
+        <p>
+          <label for="itemDescription">Item Description</label><br />
+          <textarea
+            id="itemDescription"
+            name="itemDescription"
+            rows="4"
+            cols="50"
+          ></textarea>
+        </p>
+
+        <!-- Cover Image -->
+        <p>
+          <label for="coverImage">Cover Image</label><br />
+          <input
+            type="file"
+            id="coverImage"
+            name="coverImage"
+            accept="image/*"
+          />
+        </p>
+
+        <!-- Category -->
+        <p>
+          <label for="category">Category</label><br />
+          <select id="category" name="category">
+            <option value="notSpecified">Not specified</option>
+            <option value="consumption">Consumption</option>
+            <option value="household">Household</option>
+            <option value="electronic">Electronic</option>
+            <option value="gadget">Gadget</option>
+          </select>
+        </p>
+      </fieldset>
+
+      <!-- Misc -->
+      <fieldset>
+        <legend>Misc.</legend>
+
+        <!-- Inventory Amount -->
+        <p>
+          <label for="inventoryAmount">Inventory Amount</label><br />
+          <input
+            type="number"
+            id="inventoryAmount"
+            name="inventoryAmount"
+            min="0"
+          />
+        </p>
+
+        <!-- List Price -->
+        <p>
+          <label for="listPrice">List Price</label><br />
+          <input
+            type="number"
+            id="listPrice"
+            name="listPrice"
+            min="0"
+            step="0.01"
+          />
+        </p>
+
+        <!-- Available Store (Checkboxes) -->
+        <p>
+          <span>Available Store</span><br />
+          <label>
+            <input type="checkbox" name="availableStore[]" value="Bangkok" />
+            Bangkok
+          </label>
+          <br />
+          <label>
+            <input type="checkbox" name="availableStore[]" value="Pattaya" />
+            Pattaya
+          </label>
+          <br />
+          <label>
+            <input type="checkbox" name="availableStore[]" value="Phuket" />
+            Phuket
+          </label>
+        </p>
+
+        <!-- Status (Radio) -->
+        <p>
+          <span>Status</span><br />
+          <label>
+            <input type="radio" name="status" value="Active" checked />
+            Active
+          </label>
+          <br />
+          <label>
+            <input type="radio" name="status" value="Inactive" />
+            Inactive
+          </label>
+        </p>
+      </fieldset>
+
+      <!-- Staff Contact -->
+      <fieldset>
+        <legend>Staff Info</legend>
+
+        <!-- Staff Email -->
+        <p>
+          <label for="staffEmail">Staff Email</label><br />
+          <input
+            type="email"
+            id="staffEmail"
+            name="staffEmail"
+            required
+            placeholder="your_student_email@au.edu"
+          />
+        </p>
+      </fieldset>
+
+      <button type="submit">Submit Form</button>
+    </form>
+  </body>
+</html>
